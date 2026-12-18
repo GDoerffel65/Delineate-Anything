@@ -1,0 +1,155 @@
+{
+  "Framework": "PyTorch",
+  "ModelConfiguration": "DelineateAnythingRasterFunction",
+  "ModelType": "ObjectDetection",
+  "ModelFile": "./models/yolov8/DelineateAnythingv2.pt",
+  "ModelDownloadUrl": "https://huggingface.co/MykolaL/DelineateAnything/resolve/369d0b4c44cf9bec2bd3a27bc81810cadd2c963e/DelineateAnythingv2.pt?download=true",
+  "ModelAutoDownload": true,
+  "InferenceFunction": "delineate_anything_raster_function.py",
+  
+  "Name": "DelineateAnythingv2",
+  "DisplayName": "Delineate Anything v2",
+  "Description": "Global Foundation Model for Agricultural Field Boundary Detection from Satellite Imagery",
+  "Version": "2.1.0",
+  
+  "ImageHeight": 512,
+  "ImageWidth": 512,
+  "ExtractBands": [0, 1, 2],
+  
+  "SupportsVariableTileSize": true,
+  
+  "BatchSize": 1,
+  "BatchInference": false,
+  "ImageSpaceUsed": "PIXEL_SPACE",
+  
+  "Classes": [
+    {
+      "Value": 0,
+      "Name": "field_boundary",
+      "Color": [0, 255, 0]
+    }
+  ],
+  
+  "GPUEnabled": true,
+  
+  "NormalizationParams": {
+    "MeanValues": [0.485, 0.456, 0.406],
+    "StdValues": [0.229, 0.224, 0.225]
+  },
+  
+  "MinCellSize": {
+    "x": 0.25,
+    "y": 0.25,
+    "spatialReference": {
+      "wkid": 32617,
+      "latestWkid": 32617
+    }
+  },
+  "MaxCellSize": {
+    "x": 10.0,
+    "y": 10.0,
+    "spatialReference": {
+      "wkid": 32617,
+      "latestWkid": 32617
+    }
+  },
+  
+  "Parameters": [
+    {
+      "name": "score_threshold",
+      "dataType": "numeric",
+      "required": false,
+      "value": 0.15,
+      "displayName": "Confidence Threshold",
+      "description": "Minimum confidence score for detections (0.0-1.0). Default 0.15 detects most field boundaries."
+    },
+    {
+      "name": "nms_threshold",
+      "dataType": "numeric",
+      "required": false,
+      "value": 0.5,
+      "displayName": "YOLO NMS IoU Threshold",
+      "description": "YOLO overlap threshold for non-maximum suppression (0.0-1.0); lower values suppress more detections. Default 0.5"
+    },
+    {
+      "name": "upsample",
+      "dataType": "boolean",
+      "required": false,
+      "value": false,
+      "displayName": "Upsample",
+      "description": "Upsample coarse imagery (above threshold - see below) by 2x before inference."
+    },
+    {
+      "name": "upsample_threshold",
+      "dataType": "numeric",
+      "required": false,
+      "value": 4.0,
+      "displayName": "Upsample Threshold (m)",
+      "description": "Upsample when the ground pixel size is at least this many metres."
+    },
+    {
+      "name": "tile_overlap",
+      "dataType": "numeric",
+      "required": false,
+      "value": 0.35,
+      "displayName": "Tile Overlap",
+      "description": "Fraction of overlap between model tiles (0.0-0.9), default 0.35."
+    },
+    {
+      "name": "percent_clip_stretch",
+      "dataType": "boolean",
+      "required": false,
+      "value": false,
+      "displayName": "0.5%-99.5% Stretch",
+      "description": "Apply an additional per-block percentile stretch before inference. Only apply of not done on Imagery already."
+    }
+  ],
+  
+  "Tags": [
+    "field_delineation",
+    "agriculture",
+    "object_detection",
+    "satellite",
+    "foundation_model",
+    "YOLO"
+  ],
+  
+  "Author": "Mykola Lavreniuk et al. (NASU/WDC Ukraine)",
+  "ContactEmail": null,
+  "URL": "https://github.com/Lavreniuk/Delineate-Anything",
+  "CitationInfo": {
+    "Title": "Delineate Anything v2: A Global Foundation Model for Field Delineation",
+    "Authors": ["Mykola Lavreniuk", "Nataliia Kussul", "Andrii Shelestov", "Yevhenii Salii", "Volodymyr Kuzin", "Charlotte Julia Li-Xing Wang", "Zoltan Szantoi"],
+    "Year": 2026,
+    "Venue": "ECCV 2026",
+    "ArxivURL": "https://arxiv.org/abs/2607.19069"
+  },
+  
+  "Dependencies": {
+    "pytorch": ">=2.0",
+    "ultralytics": ">=8.3",
+    "numpy": ">=1.20",
+    "opencv-python": ">=4.11",
+    "shapely": ">=1.8",
+    "cuda": "optional"
+  },
+  
+  "PerformanceMetrics": {
+    "mAP50": 0.559,
+    "mAP5095": 0.278,
+    "Precision": 0.639,
+    "Recall": 0.525,
+    "LatencyMs": 25.0,
+    "EvaluatedOn": "FBIS-73M test set"
+  },
+  
+  "TrainingInfo": {
+    "Dataset": "FBIS-73M",
+    "DatasetSize": 73000000,
+    "NumberOfCountries": 61,
+    "TrainingFramework": "PyTorch with Ultralytics",
+    "Architecture": "YOLOv8",
+    "InputResolution": "0.25-10m satellite imagery"
+  }
+}
+
